@@ -5,6 +5,7 @@ import cartReducer from "./features/cart/cartSlice";
 import ordersReducer from "./features/orders/ordersSlice";
 
 import addressesReducer from "./features/addresses/addressesSlice";
+import todosReducer from "./features/todos/todosSlice";
 
 const loadState = (key, fallback) => {
   try {
@@ -23,13 +24,20 @@ export const store = configureStore({
     products: productsReducer,
     cart: cartReducer,
     orders: ordersReducer,
-    addresses: addressesReducer
+    addresses: addressesReducer,
+    todos: todosReducer
   },
   
   preloadedState: {
     cart: { items: loadState("ecommerce_cart", []) },
     orders: { items: loadState("ecommerce_orders", []) },
-    addresses: { items: loadState("ecommerce_addresses", []) }
+    addresses: { items: loadState("ecommerce_addresses", []) },
+    todos: {
+      items: loadState("ecommerce_todos", []).map((todo) => ({
+        ...todo,
+        status: todo.status || (todo.done ? "completed" : "unassigned")
+      }))
+    }
   }
 });
 
@@ -42,4 +50,5 @@ store.subscribe(() => {
   localStorage.setItem("ecommerce_orders", JSON.stringify(state.orders.items));
   
   localStorage.setItem("ecommerce_addresses", JSON.stringify(state.addresses.items));
+  localStorage.setItem("ecommerce_todos", JSON.stringify(state.todos.items));
 });

@@ -13,9 +13,17 @@ export default function Navbar() {
           <NavLink to="/" end className="text-gray-600 hover:text-black">
             Shop
           </NavLink>
-          <NavLink to="/orders" className="text-gray-600 hover:text-black">Orders</NavLink>
+          <NavLink to="/orders" className="text-gray-600 hover:text-black">
+            Orders
+          </NavLink>
+          <NavLink to="/todos" className="text-gray-600 hover:text-black">
+            Todos
+          </NavLink>
           <NavLink to="/cart" className="text-black">
-            Cart <span className="ml-1 inline-grid min-w-5 place-items-center rounded-full bg-gray-200 px-1 text-xs">{count}</span>
+            Cart{" "}
+            <span className="ml-1 inline-grid min-w-5 place-items-center rounded-full bg-gray-200 px-1 text-xs">
+              {count}
+            </span>
           </NavLink>
         </div>
       </nav>
