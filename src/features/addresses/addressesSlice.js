@@ -1,8 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 const addressesSlice = createSlice({
+  
   name: "addresses",
   initialState: { items: [] },
+  
+  
   reducers: {
     addAddress: (state, action) => {
       state.items.push(action.payload);
@@ -17,5 +20,7 @@ const addressesSlice = createSlice({
   }
 });
 
+
 export const { addAddress, updateAddress, deleteAddress } = addressesSlice.actions;
+
 export default addressesSlice.reducer;

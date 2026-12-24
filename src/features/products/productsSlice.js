@@ -1,22 +1,31 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 export const fetchProducts = createAsyncThunk(
+  
   "products/fetchProducts",
   async (_, { rejectWithValue }) => {
+    
     try {
+      
       const response = await fetch("https://fakestoreapi.com/products");
       if (!response.ok) throw new Error("Unable to fetch products.");
-      return await response.json();
-    } catch (error) {
+      
+        return await response.json();
+    } 
+    catch (error) {
+      
       return rejectWithValue(error.message || "Something went wrong.");
     }
   }
 );
 
 const productsSlice = createSlice({
+  
   name: "products",
   initialState: { items: [], status: "idle", error: null },
+  
   reducers: {},
+  
   extraReducers: (builder) => {
     builder
       .addCase(fetchProducts.pending, (state) => {

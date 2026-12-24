@@ -89,63 +89,63 @@ export default function CheckoutForm({ onClose, onSuccess }) {
   };
 
   return (
-    <div className="modal-backdrop-custom" role="presentation">
-      <div className="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
-        <div className="d-flex justify-content-between align-items-start mb-3">
+    <div className="fixed inset-0 z-100 grid place-items-center overflow-y-auto bg-black/45 p-5" role="presentation">
+      <div className="max-h-[calc(100vh-40px)] w-full max-w-[650px] overflow-y-auto border border-gray-400 bg-white p-6" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+        <div className="mb-3 flex items-start justify-between">
           <div>
-            <span className="eyebrow">SECURE CHECKOUT</span>
-            <h2 id="checkout-title" className="section-title mb-0">Delivery details</h2>
+            <span className="block text-xs text-gray-500">SECURE CHECKOUT</span>
+            <h2 id="checkout-title" className="text-3xl text-gray-800">Delivery details</h2>
           </div>
-          <button className="btn-close" onClick={onClose} aria-label="Close" />
+          <button className="text-xl leading-none" onClick={onClose} aria-label="Close">×</button>
         </div>
         <form onSubmit={submit} noValidate>
           {addresses.length > 0 && (
             <div className="mb-3">
-              <label className="form-label">Use a saved address</label>
-              <select className="form-select" name="savedAddressId" value={values.savedAddressId} onChange={update}>
+              <label className="mb-1 block text-sm">Use a saved address</label>
+              <select className="w-full rounded border border-gray-400 p-2 text-sm" name="savedAddressId" value={values.savedAddressId} onChange={update}>
                 <option value="">Enter a new address</option>
                 {addresses.map((item) => <option key={item.id} value={item.id}>{item.name} — {item.address}</option>)}
               </select>
             </div>
           )}
-          <div className="row g-3">
-            <div className="col-md-6">
-              <label className="form-label">Name</label>
-              <input className={`form-control ${errors.name ? "is-invalid" : ""}`} name="name" value={values.name} onChange={update} />
-              {errors.name && <div className="invalid-feedback">{errors.name}</div>}
+          <div className="grid gap-3 md:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-sm">Name</label>
+              <input className={`w-full rounded border p-2 text-sm ${errors.name ? "border-red-600" : "border-gray-400"}`} name="name" value={values.name} onChange={update} />
+              {errors.name && <div className="text-xs text-red-600">{errors.name}</div>}
             </div>
-            <div className="col-md-6">
-              <label className="form-label">Email</label>
-              <input type="email" className={`form-control ${errors.email ? "is-invalid" : ""}`} name="email" value={values.email} onChange={update} />
-              {errors.email && <div className="invalid-feedback">{errors.email}</div>}
+            <div>
+              <label className="mb-1 block text-sm">Email</label>
+              <input type="email" className={`w-full rounded border p-2 text-sm ${errors.email ? "border-red-600" : "border-gray-400"}`} name="email" value={values.email} onChange={update} />
+              {errors.email && <div className="text-xs text-red-600">{errors.email}</div>}
             </div>
-            <div className="col-12">
-              <label className="form-label">Address</label>
-              <textarea rows="2" className={`form-control ${errors.address ? "is-invalid" : ""}`} name="address" value={values.address} onChange={update} />
-              {errors.address && <div className="invalid-feedback">{errors.address}</div>}
+            <div className="md:col-span-2">
+              <label className="mb-1 block text-sm">Address</label>
+              <textarea rows="2" className={`w-full rounded border p-2 text-sm ${errors.address ? "border-red-600" : "border-gray-400"}`} name="address" value={values.address} onChange={update} />
+              {errors.address && <div className="text-xs text-red-600">{errors.address}</div>}
             </div>
-            <div className="col-md-6">
-              <label className="form-label">Country</label>
-              <input className={`form-control ${errors.country ? "is-invalid" : ""}`} name="country" value={values.country} onChange={update} />
-              {errors.country && <div className="invalid-feedback">{errors.country}</div>}
+            <div>
+              <label className="mb-1 block text-sm">Country</label>
+              <input className={`w-full rounded border p-2 text-sm ${errors.country ? "border-red-600" : "border-gray-400"}`} name="country" value={values.country} onChange={update} />
+              {errors.country && <div className="text-xs text-red-600">{errors.country}</div>}
             </div>
-            <div className="col-md-6">
-              <label className="form-label">Phone number</label>
-              <input inputMode="numeric" maxLength="10" className={`form-control ${errors.phone ? "is-invalid" : ""}`} name="phone" value={values.phone} onChange={update} />
-              {errors.phone && <div className="invalid-feedback">{errors.phone}</div>}
+            <div>
+              <label className="mb-1 block text-sm">Phone number</label>
+              <input inputMode="numeric" maxLength="10" className={`w-full rounded border p-2 text-sm ${errors.phone ? "border-red-600" : "border-gray-400"}`} name="phone" value={values.phone} onChange={update} />
+              {errors.phone && <div className="text-xs text-red-600">{errors.phone}</div>}
             </div>
           </div>
-          <label className="save-address-option mt-3">
+          <label className="mt-3 flex items-center gap-2 text-sm text-gray-600">
             <input type="checkbox" checked={saveAddress} onChange={(event) => setSaveAddress(event.target.checked)} />
             Save this address for future orders
           </label>
-          <div className="checkout-total">
+          <div className="mt-4 flex justify-between border-t border-gray-300 pt-3 text-sm">
             <span>Order total</span>
             <strong>{formatPrice(total)}</strong>
           </div>
-          <div className="d-flex gap-2 mt-4">
-            <button type="button" className="btn btn-outline-secondary flex-fill" onClick={onClose}>Cancel</button>
-            <button type="submit" className="btn btn-dark flex-fill">Place order</button>
+          <div className="mt-4 flex gap-2">
+            <button type="button" className="flex-1 rounded border border-gray-400 px-3 py-2" onClick={onClose}>Cancel</button>
+            <button type="submit" className="flex-1 rounded bg-black px-3 py-2 text-white">Place order</button>
           </div>
         </form>
       </div>
