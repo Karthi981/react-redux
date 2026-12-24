@@ -1,11 +1,15 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { addTodo, changeTodoStatus, removeTodo } from "../features/todos/todosSlice";
+import {
+  addTodo,
+  changeTodoStatus,
+  removeTodo,
+} from "../features/todos/todosSlice";
 
 const columns = [
   { id: "unassigned", title: "Not assigned" },
   { id: "pending", title: "Pending" },
-  { id: "completed", title: "Completed" }
+  { id: "completed", title: "Completed" },
 ];
 
 export default function TodosPage() {
@@ -14,14 +18,14 @@ export default function TodosPage() {
   const [text, setText] = useState("");
   const [draggedId, setDraggedId] = useState(null);
 
-  function addNewTodo(event) {
-    event.preventDefault();
+  function addNewTodo(e) {
+    e.preventDefault();
     dispatch(addTodo(text));
     setText("");
   }
 
-  function dropTodo(event, status) {
-    event.preventDefault();
+  function dropTodo(e, status) {
+    e.preventDefault();
     if (draggedId !== null) {
       dispatch(changeTodoStatus({ id: draggedId, status }));
     }
@@ -39,20 +43,23 @@ export default function TodosPage() {
           placeholder="Add a todo"
           className="min-w-0 flex-1 rounded border border-gray-400 px-3 py-2"
         />
-        <button type="submit" className="rounded bg-black px-4 py-2 text-sm text-white">
+        <button
+          type="submit"
+          className="rounded bg-black px-4 py-2 text-sm text-white"
+        >
           Add
         </button>
       </form>
 
       <div className="grid gap-4 md:grid-cols-3">
-        {columns.map((column) => {
+        {columns.map((column, index) => {
           const columnTodos = todos.filter((todo) => todo.status === column.id);
 
           return (
             <section
               key={column.id}
-              onDragOver={(event) => event.preventDefault()}
-              onDrop={(event) => dropTodo(event, column.id)}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => dropTodo(e, column.id)}
               className="min-h-72 border border-gray-300 bg-gray-100 p-3"
             >
               <h2 className="mb-3 font-medium text-gray-800">
@@ -68,8 +75,12 @@ export default function TodosPage() {
                     onDragEnd={() => setDraggedId(null)}
                     className="flex items-center gap-2 border border-gray-300 bg-white p-3"
                   >
-                    <span className="cursor-grab text-gray-400" title="Drag">::</span>
-                    <span className={`min-w-0 flex-1 text-sm ${column.id === "completed" ? "text-gray-500 line-through" : "text-gray-800"}`}>
+                    <span className="cursor-grab text-gray-400" title="Drag">
+                      ::
+                    </span>
+                    <span
+                      className={`min-w-0 flex-1 text-sm ${column.id === "completed" ? "text-gray-500 line-through" : "text-gray-800"}`}
+                    >
                       {todo.text}
                     </span>
                     <button
